@@ -91,7 +91,7 @@
                                 class="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold">
                             {{ loading ? '...' : 'Tarik Data' }}
                         </button>
-                        <button @click="showConfigModal = true" title="Pengaturan Link Portal A, B, C"
+                        <button @click="showConfigModal = true" title="Pengaturan Link Portal A, B, C, D"
                                 class="bg-slate-800 hover:bg-slate-700 p-1.5 rounded-lg border border-slate-700 text-slate-300">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -529,6 +529,13 @@
                     Portal Checker (C)
                     <span class="block text-[10px] font-sans font-bold text-blue-900 uppercase tracking-wider">Scan Barcode &amp; Verifikasi</span>
                 </a>
+
+                <!-- Menuju Script D (Portal Barcode) -->
+                <a :href="config.barcodeUrl" 
+                   class="w-full max-w-[280px] border-y-4 border-purple-700 py-2.5 text-purple-800 font-bold text-2xl font-serif tracking-wide hover:bg-black/5 transition-colors text-center no-underline block">
+                    Portal Barcode (D)
+                    <span class="block text-[10px] font-sans font-bold text-purple-900 uppercase tracking-wider">Cetak Label &amp; Antrean Zebra</span>
+                </a>
             </div>
             <div class="mt-5 text-center">
                 <button @click="menuOpen = false" class="text-xs font-extrabold text-slate-800 hover:text-black underline">
@@ -541,7 +548,7 @@
         <div v-if="showConfigModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
-                    <h3 class="font-extrabold text-sm text-slate-800 uppercase">Link Antar Portal (A, B, C)</h3>
+                    <h3 class="font-extrabold text-sm text-slate-800 uppercase">Link Antar Portal (A, B, C, D)</h3>
                     <button @click="showConfigModal = false" class="text-slate-400 hover:text-slate-700 font-black">✕</button>
                 </div>
                 <div class="space-y-3 text-left">
@@ -558,6 +565,11 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Portal C (Portal Checker)</label>
                         <input type="text" v-model="config.checkerUrl" 
+                               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Portal D (Portal Barcode)</label>
+                        <input type="text" v-model="config.barcodeUrl" 
                                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-600 outline-none">
                     </div>
                 </div>
@@ -643,11 +655,12 @@
                         confirmText: 'OK',
                         resolve: null
                     },
-                    config: savedConfig || {
+                    config: Object.assign({
                         homeUrl: 'https://byteandbay.github.io/portal-utama/',
                         pickerUrl: 'https://byteandbay.github.io/picker-webapp/',
-                        checkerUrl: 'https://byteandbay.github.io/portal-checker/'
-                    }
+                        checkerUrl: 'https://byteandbay.github.io/portal-checker/',
+                        barcodeUrl: 'https://byteandbay.github.io/portal-barcode/'
+                    }, savedConfig || {})
                 };
             },
             computed: {
@@ -1223,7 +1236,8 @@
                     this.config = {
                         homeUrl: 'https://byteandbay.github.io/portal-utama/',
                         pickerUrl: 'https://byteandbay.github.io/picker-webapp/',
-                        checkerUrl: 'https://byteandbay.github.io/portal-checker/'
+                        checkerUrl: 'https://byteandbay.github.io/portal-checker/',
+                        barcodeUrl: 'https://byteandbay.github.io/portal-barcode/'
                     };
                     this.saveConfig();
                 },
